@@ -220,7 +220,7 @@ class Leitor{
 		return veiculos;
 	}
 	public static Veiculo[] ler(){
-		Veiculo[] resultado= ler("/tmp/veiculos.csv");
+		Veiculo[] resultado= ler("../tmp/veiculos.csv");
 		return resultado;
 	}
 }
@@ -245,7 +245,7 @@ class Leitor{
     public No inserir(Veiculo x, No i){
         if(i==null) i=new No(x);
         else if(x.getModelo().compareTo(i.elemento.getModelo())<0) i.esq=inserir(x,i.esq);
-        else i.dir=inserir(x,i.dir);
+        else if(x.getModelo().compareTo(i.elemento.getModelo())>0) i.dir=inserir(x,i.dir);
         return i;
     }
     public void pesquisar(String modelo){
@@ -273,15 +273,12 @@ class Leitor{
         return aux;
     }
     public void emOrdem(No i){
-        if(raiz==null) System.out.println("V");
-        else{
             if(i!=null){
             emOrdem(i.esq);
-            System.out.println(i.elemento.format()+" ");
+            System.out.println(i.elemento.format());
             emOrdem(i.dir);
             }
         }    
-    }
 }
 
 public class Q5{
@@ -293,17 +290,19 @@ public class Q5{
 		while(numeroId!=-1){
 			for(int i=0;i<array.length;i++){
 				if(array[i].getId()==numeroId){
-					arvore.inserir(array[i],arvore.raiz);
+					arvore.inserir(array[i]);
+					i=array.length;
 				}
 			}
 			numeroId=sc.nextInt();
 		}
-		sc.close();
+		if(sc.hasNextLine()) sc.nextLine();
 		String modelo=sc.nextLine();
 		while(modelo.compareTo("FIM")!=0){
 			arvore.pesquisar(modelo);
 			modelo=sc.nextLine();
 		}
+		sc.close();
 		arvore.emOrdem(arvore.raiz);
 
 	}

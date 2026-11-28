@@ -214,7 +214,7 @@ class Leitor{
 		return veiculos;
 	}
 	public static Veiculo[] ler(){
-		Veiculo[] resultado= ler("/tmp/veiculos.csv");
+		Veiculo[] resultado= ler("C:/Users/nathan/Desktop/puc/2-periodo/AEDS2/AEDS/tp4/tmp/veiculos.csv");
 		return resultado;
 	}
 }
